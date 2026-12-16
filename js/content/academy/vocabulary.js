@@ -1,0 +1,57 @@
+const THEMES = [
+  { id: "people", title: "Адамдар жана үй-бүлө", rows: [
+      ["үй-бүлө", "family", "семья", "aile", "Менин үй-бүлөм чоң.", "My family is big.", "Моя семья большая.", "Ailem büyük."],
+      ["апа", "mother", "мама", "anne", "Апам мугалим.", "My mother is a teacher.", "Моя мама учительница.", "Annem öğretmen."],
+      ["ата", "father", "папа", "baba", "Атам иштеп жатат.", "My father is working.", "Папа работает.", "Babam çalışıyor."],
+      ["дос", "friend", "друг", "arkadaş", "Ал менин досум.", "He is my friend.", "Он мой друг.", "O benim arkadaşım."],
+      ["бала", "child", "ребёнок", "çocuk", "Бала уктап жатат.", "The child is sleeping.", "Ребёнок спит.", "Çocuk uyuyor."],
+      ["мугалим", "teacher", "учитель", "öğretmen", "Мугалим класста.", "The teacher is in the classroom.", "Учитель в классе.", "Öğretmen sınıfta."],
+      ["ат, ысым", "name", "имя", "isim", "Бул ысым кооз.", "This name is beautiful.", "Это красивое имя.", "Bu isim güzel."],
+      ["кошуна", "neighbour", "сосед", "komşu", "Кошунабыз жакшы адам.", "Our neighbour is a good person.", "Наш сосед хороший человек.", "Komşumuz iyi bir insan."],
+    ] },
+  { id: "home", title: "Үй жана күнүмдүк турмуш", rows: [
+      ["үй", "house", "дом", "ev", "Үй чоң.", "The house is big.", "Дом большой.", "Ev büyük."],
+      ["эшик", "door", "дверь", "kapı", "Эшикти ач.", "Open the door.", "Открой дверь.", "Kapıyı aç."],
+      ["терезе", "window", "окно", "pencere", "Терезе ачык.", "The window is open.", "Окно открыто.", "Pencere açık."],
+      ["стол", "table", "стол", "masa", "Китеп столдо.", "The book is on the table.", "Книга на столе.", "Kitap masada."],
+      ["ачкыч", "key", "ключ", "anahtar", "Ачкыч кайда?", "Where is the key?", "Где ключ?", "Anahtar nerede?"],
+      ["суу", "water", "вода", "su", "Мен суу ичем.", "I drink water.", "Я пью воду.", "Su içiyorum."],
+      ["нан", "bread", "хлеб", "ekmek", "Нан жаңы.", "The bread is fresh.", "Хлеб свежий.", "Ekmek taze."],
+      ["чай", "tea", "чай", "çay", "Чай ысык.", "The tea is hot.", "Чай горячий.", "Çay sıcak."],
+    ] },
+  { id: "time", title: "Убакыт", rows: [
+      ["бүгүн", "today", "сегодня", "bugün", "Бүгүн суук.", "It is cold today.", "Сегодня холодно.", "Bugün hava soğuk."],
+      ["эртең", "tomorrow", "завтра", "yarın", "Эртең жолугабыз.", "We will meet tomorrow.", "Завтра встретимся.", "Yarın görüşürüz."],
+      ["кечээ", "yesterday", "вчера", "dün", "Кечээ мен үйдө болдум.", "I was at home yesterday.", "Вчера я была дома.", "Dün evdeydim."],
+      ["саат", "hour", "час", "saat", "Мен бир саат окудум.", "I studied for one hour.", "Я занималась один час.", "Bir saat çalıştım."],
+      ["апта", "week", "неделя", "hafta", "Аптада жети күн бар.", "There are seven days in a week.", "В неделе семь дней.", "Haftada yedi gün var."],
+      ["жыл", "year", "год", "yıl", "Жыл тез өттү.", "The year passed quickly.", "Год прошёл быстро.", "Yıl çabuk geçti."],
+      ["эртең менен", "morning", "утро", "sabah", "Эртең менен чай ичем.", "I drink tea in the morning.", "Утром я пью чай.", "Sabah çay içerim."],
+      ["кеч", "evening", "вечер", "akşam", "Кечинде китеп окуйм.", "I read in the evening.", "Вечером я читаю.", "Akşam kitap okurum."],
+    ] },
+  { id: "study", title: "Окуу жана иш", rows: [
+      ["китеп", "book", "книга", "kitap", "Бул китеп кызыктуу.", "This book is interesting.", "Эта книга интересная.", "Bu kitap ilginç."],
+      ["сабак", "lesson", "урок", "ders", "Сабак саат тогузда башталат.", "The lesson starts at nine.", "Урок начинается в девять.", "Ders dokuzda başlıyor."],
+      ["суроо", "question", "вопрос", "soru", "Менин суроом бар.", "I have a question.", "У меня есть вопрос.", "Bir sorum var."],
+      ["жооп", "answer", "ответ", "cevap", "Жооп туура.", "The answer is correct.", "Ответ правильный.", "Cevap doğru."],
+      ["иш", "work", "работа", "iş", "Иш көп.", "There is a lot of work.", "Много работы.", "Çok iş var."],
+      ["акча", "money", "деньги", "para", "Мен акча топтоп жатам.", "I am saving money.", "Я коплю деньги.", "Para biriktiriyorum."],
+      ["максат", "goal", "цель", "hedef", "Менин максатым бар.", "I have a goal.", "У меня есть цель.", "Bir hedefim var."],
+      ["тил", "language", "язык", "dil", "Мен тил үйрөнүп жатам.", "I am learning a language.", "Я учу язык.", "Dil öğreniyorum."],
+    ] },
+  { id: "verbs", title: "Керектүү этиштер", rows: [
+      ["баруу", "to go", "идти", "gitmek", "Мен мектепке баргым келет.", "I want to go to school.", "Я хочу идти в школу.", "Okula gitmek istiyorum."],
+      ["келүү", "to come", "приходить", "gelmek", "Ал эрте келгиси келет.", "She wants to come early.", "Она хочет приходить рано.", "Erken gelmek istiyor."],
+      ["окуу", "to read", "читать", "okumak", "Мен окуганды жакшы көрөм.", "I like to read.", "Я люблю читать.", "Okumayı seviyorum."],
+      ["жазуу", "to write", "писать", "yazmak", "Мен кат жазышым керек.", "I need to write a letter.", "Мне нужно писать письмо.", "Mektup yazmam gerekiyor."],
+      ["сүйлөө", "to speak", "говорить", "konuşmak", "Мен эркин сүйлөгүм келет.", "I want to speak fluently.", "Я хочу говорить свободно.", "Akıcı konuşmak istiyorum."],
+      ["түшүнүү", "to understand", "понимать", "anlamak", "Сени түшүнүү оңой.", "It is easy to understand you.", "Тебя легко понимать.", "Seni anlamak kolay."],
+      ["жардам берүү", "to help", "помогать", "yardım etmek", "Мен сага жардам бергим келет.", "I want to help you.", "Я хочу помогать тебе.", "Sana yardım etmek istiyorum."],
+      ["баштоо", "to start", "начинать", "başlamak", "Бүгүн баштоо керек.", "We need to start today.", "Нужно начинать сегодня.", "Bugün başlamak gerek."],
+    ] },
+];
+const COLUMN = { en: 1, ru: 2, tr: 3 };
+export const vocabulary = (lang) => THEMES.map(({ id, title, rows }) => ({
+  id, title,
+  words: rows.map((r) => ({ term: r[COLUMN[lang]], translation: r[0], example: r[COLUMN[lang] + 4], exampleKy: r[4] })),
+}));

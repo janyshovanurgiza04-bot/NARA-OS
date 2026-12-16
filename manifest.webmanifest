@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "NARA OS",
+  "short_name": "NARA OS",
+  "description": "Жашооң. Билимиң. Келечегиң.",
+  "lang": "ky",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#95C93D",
+  "theme_color": "#F2F8EC",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Адаттар", "url": "./#/habits" },
+    { "name": "Тапшырмалар", "url": "./#/tasks" },
+    { "name": "Күндөлүк", "url": "./#/journal" }
+  ]
+}

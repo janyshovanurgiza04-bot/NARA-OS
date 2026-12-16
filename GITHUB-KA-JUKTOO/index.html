@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ky" class="antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NARA OS</title>
+  <meta name="description" content="Жашооң. Билимиң. Келечегиң.">
+  <meta name="application-name" content="NARA OS">
+  <meta name="theme-color" content="#F2F8EC">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NARA OS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="preload" href="./fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p style="padding: 2rem">NARA OS иштеши үчүн браузерде JavaScript'ти күйгүзүңүз.</p></noscript>
+  <script>
+    // Browsers do not load the app's modules from a folder on the disk, so say what to do instead of showing an empty page.
+    if (location.protocol === "file:") document.getElementById("app").innerHTML =
+      '<p style="padding: 2rem; max-width: 40rem">Колдонмо компьютердеги папкадан түз ачылбайт. Файлдарды GitHub Pages\'ке жүктөп, сайттын дарегинен ачыңыз.</p>';
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
